@@ -20,6 +20,10 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  // grantId and grantEmail
+  grantId    String?
+  grantEmail String?
+
   // Availability
   availability Availability[]
 }
