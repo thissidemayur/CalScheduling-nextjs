@@ -19,6 +19,9 @@ model User {
   sessions      Session[]
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
+
+  // Availability
+  availability Availability[]
 }
 
 model Account {
@@ -58,4 +61,27 @@ model VerificationToken {
   expires    DateTime
 
   @@id([identifier, token])
+}
+
+// Availability
+model Availability {
+  id        String   @id @default(uuid())
+  day       Day
+  fromTime  String
+  tillTime  String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  User      User?    @relation(fields: [userId], references: [id])
+  userId    String?
+}
+
+enum Day {
+  Monday
+  Tuesday
+  Wednesday
+  Thursday
+  Friday
+  Saturday
+  Sunday
 }
